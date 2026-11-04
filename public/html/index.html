@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Proyecto educativo de una API Express para consultar personajes de Rick and Morty."
+    />
+    <title>API Rick and Morty | UTAP</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+        color: #173b27;
+        background: #f3f7f3;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+      }
+
+      main {
+        width: min(90%, 620px);
+        padding: 2rem;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgb(23 59 39 / 12%);
+        text-align: center;
+      }
+
+      .logo {
+        display: inline-flex;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        border-radius: 12px;
+        background: #176b3a;
+      }
+
+      .logo img {
+        width: min(100%, 340px);
+        height: auto;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      a {
+        padding: 0.7rem 1rem;
+        border-radius: 8px;
+        background: #176b3a;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      a:hover,
+      a:focus-visible {
+        background: #104c29;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo">
+        <img
+          src="/assets/logo.png"
+          alt="UTAP, Tecnológica Autónoma del Pacífico"
+        />
+      </div>
+      <h1>API de Rick and Morty</h1>
+      <p>
+        Proyecto educativo para aprender a crear un servidor con Express y
+        consultar personajes de Rick and Morty.
+      </p>
+      <nav aria-label="Enlaces de la API">
+        <a href="/api">Bienvenida de la API</a>
+        <a href="/api/characters">Consultar personajes</a>
+        <a href="https://rickandmortyapi.com/" target="_blank" rel="noreferrer">
+          API oficial
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>
