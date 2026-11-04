@@ -9,6 +9,8 @@ server.use(morgan("dev"));
 server.use(cors());
 server.use(express.json());
 
+// Conecta el router principal con la raíz del servidor.
+// Así, el router decide qué hacer con "/", "/characters", etc.
 server.use("/", router);
 
 if (require.main === module) {
