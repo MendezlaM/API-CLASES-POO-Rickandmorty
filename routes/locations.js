@@ -1,7 +1,5 @@
 const express = require("express");
 
-
-
 /**
  * Crea un router para manejar las rutas de localidades.
  * @param {Object} options - Opciones para configurar el router.
@@ -14,9 +12,10 @@ function createLocationRouter({ client, handleError, sendClientResult }) {
   const router = express.Router();
 
   // GET /locations consulta el recurso location de la API externa.
+  // req.query permite paginar, por ejemplo /locations?page=2.
   router.get("/", async (req, res) => {
     try {
-      sendClientResult(res, await client.getLocations());
+      sendClientResult(res, await client.getLocations(req.query));
     } catch (error) {
       handleError(res, error);
     }
@@ -24,7 +23,10 @@ function createLocationRouter({ client, handleError, sendClientResult }) {
 
   router.get("/name/:name", async (req, res) => {
     try {
-      sendClientResult(res, await client.getLocationsByName(req.params.name));
+      sendClientResult(
+        res,
+        await client.getLocationsByName(req.params.name, req.query),
+      );
     } catch (error) {
       handleError(res, error);
     }
@@ -32,7 +34,10 @@ function createLocationRouter({ client, handleError, sendClientResult }) {
 
   router.get("/dimension/:dimension", async (req, res) => {
     try {
-      sendClientResult(res, await client.getLocationsByDimension(req.params.dimension));
+      sendClientResult(
+        res,
+        await client.getLocationsByDimension(req.params.dimension, req.query),
+      );
     } catch (error) {
       handleError(res, error);
     }

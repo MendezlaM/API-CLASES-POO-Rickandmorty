@@ -23,17 +23,12 @@ class RickAndMortyClient extends ApiClient {
   }
 
   /**
-   * metodo privado que :
    * Construye la ruta para un recurso de la API con filtros opcionales.
    * Convierte un recurso y un objeto de filtros en una ruta para la API.
    * Ejemplo: ("character", { species: "human" }) -> "character/?species=human".
    * URLSearchParams codifica correctamente los valores para incluirlos en una URL.
    * @param {*} resource son los recursos de la API, por ejemplo "character" o "location".
    * @param {*} filters son los filtros opcionales para la consulta, por ejemplo { species: "human", status: "alive" }.
-   * @example
-   * const client = new RickAndMortyClient();
-   * const path = client.buildResourcePath("character", { species: "human", status: "alive" });
-   * esto es lo que devuelve --->> "character/?species=human&status=alive"
    * @returns
    */
   buildResourcePath(resource, filters = {}) {
@@ -50,7 +45,7 @@ class RickAndMortyClient extends ApiClient {
   }
 
   /**
-   * Obtiene una lista de personajes con filtros opcionales.
+   * Obtiene una lista de personajes con filtros opcionales (incluye "page" para paginar).
    * @param {*} filters los filtros para la consulta.
    * @returns
    */
@@ -60,9 +55,6 @@ class RickAndMortyClient extends ApiClient {
 
   /**
    * Obtiene un personaje por su ID.
-   * hace uso de this.request() para hacer la solicitud GET a la API externa.
-   * este metodo this.request() se encarga de construir la URL completa, verificar la caché y manejar reintentos si es necesario.
-   * y viene de la clase ApiClient que es la clase base de RickAndMortyClient.
    * @param {*} id el ID del personaje.
    * @returns
    */
@@ -73,37 +65,41 @@ class RickAndMortyClient extends ApiClient {
   /**
    * Obtiene una lista de personajes por su estado.
    * @param {*} status el estado de los personajes.
+   * @param {*} filters filtros extra, por ejemplo { page: 2 }.
    * @returns
    */
-  getCharactersByStatus(status) {
-    return this.getCharacters({ status });
+  getCharactersByStatus(status, filters = {}) {
+    return this.getCharacters({ ...filters, status });
   }
 
   /**
    * Obtiene una lista de personajes por su especie.
    * @param {*} species la especie de los personajes.
+   * @param {*} filters filtros extra, por ejemplo { page: 2 }.
    * @returns
    */
-  getCharactersBySpecies(species) {
-    return this.getCharacters({ species });
+  getCharactersBySpecies(species, filters = {}) {
+    return this.getCharacters({ ...filters, species });
   }
 
   /**
    * Obtiene una lista de personajes por su ubicación.
    * @param {*} location la ubicación de los personajes.
+   * @param {*} filters filtros extra, por ejemplo { page: 2 }.
    * @returns
    */
-  getCharactersByLocation(location) {
-    return this.getCharacters({ location });
+  getCharactersByLocation(location, filters = {}) {
+    return this.getCharacters({ ...filters, location });
   }
 
   /**
    * Obtiene una lista de personajes por su nombre.
    * @param {*} name el nombre de los personajes.
+   * @param {*} filters filtros extra, por ejemplo { page: 2 }.
    * @returns
    */
-  getCharactersByName(name) {
-    return this.getCharacters({ name });
+  getCharactersByName(name, filters = {}) {
+    return this.getCharacters({ ...filters, name });
   }
 
   /**
@@ -128,20 +124,21 @@ class RickAndMortyClient extends ApiClient {
   /**
    * Obtiene una lista de localidades por su nombre.
    * @param {*} name el nombre de las localidades.
+   * @param {*} filters filtros extra, por ejemplo { page: 2 }.
    * @returns
    */
-  getLocationsByName(name) {
-    return this.getLocations({ name });
+  getLocationsByName(name, filters = {}) {
+    return this.getLocations({ ...filters, name });
   }
 
-  // Busca localidades por dimensión, por ejemplo "Dimension C-137".
   /**
    * Obtiene una lista de localidades por su dimensión.
    * @param {*} dimension la dimensión de las localidades.
+   * @param {*} filters filtros extra, por ejemplo { page: 2 }.
    * @returns
    */
-  getLocationsByDimension(dimension) {
-    return this.getLocations({ dimension });
+  getLocationsByDimension(dimension, filters = {}) {
+    return this.getLocations({ ...filters, dimension });
   }
 }
 

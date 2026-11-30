@@ -5,96 +5,125 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Proyecto educativo de una API Express para consultar personajes de Rick and Morty."
+      content="Frontend para consultar personajes y localidades de Rick and Morty - UTAP."
     />
-    <title>API Rick and Morty | UTAP</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: Arial, sans-serif;
-        color: #173b27;
-        background: #f3f7f3;
-      }
-
-      body {
-        display: grid;
-        min-height: 100vh;
-        margin: 0;
-        place-items: center;
-      }
-
-      main {
-        width: min(90%, 620px);
-        padding: 2rem;
-        border-radius: 16px;
-        background: #fff;
-        box-shadow: 0 12px 32px rgb(23 59 39 / 12%);
-        text-align: center;
-      }
-
-      .logo {
-        display: inline-flex;
-        margin-bottom: 1.5rem;
-        padding: 1rem;
-        border-radius: 12px;
-        background: #176b3a;
-      }
-
-      .logo img {
-        width: min(100%, 340px);
-        height: auto;
-      }
-
-      h1 {
-        margin-bottom: 0.5rem;
-      }
-
-      p {
-        line-height: 1.6;
-      }
-
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.75rem;
-        margin-top: 1.5rem;
-      }
-
-      a {
-        padding: 0.7rem 1rem;
-        border-radius: 8px;
-        background: #176b3a;
-        color: #fff;
-        text-decoration: none;
-      }
-
-      a:hover,
-      a:focus-visible {
-        background: #104c29;
-      }
-    </style>
+    <title>Rick and Morty | UTAP</title>
+    <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
+    <header>
+      <img src="/assets/logo.png" alt="UTAP, Tecnológica Autónoma del Pacífico" />
+      <h1>Rick and Morty · Explorador de la API</h1>
+      <a href="https://rickandmortyapi.com/" target="_blank" rel="noreferrer">API oficial</a>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button role="tab" aria-selected="true" data-tab="characters">Personajes</button>
+      <button role="tab" aria-selected="false" data-tab="locations">Localidades</button>
+      <button role="tab" aria-selected="false" data-tab="local">Mis personajes</button>
+    </nav>
+
     <main>
-      <div class="logo">
-        <img
-          src="/assets/logo.png"
-          alt="UTAP, Tecnológica Autónoma del Pacífico"
-        />
-      </div>
-      <h1>API de Rick and Morty</h1>
-      <p>
-        Proyecto educativo para aprender a crear un servidor con Express y
-        consultar personajes de Rick and Morty.
-      </p>
-      <nav aria-label="Enlaces de la API">
-        <a href="/api">Bienvenida de la API</a>
-        <a href="/api/characters">Consultar personajes</a>
-        <a href="https://rickandmortyapi.com/" target="_blank" rel="noreferrer">
-          API oficial
-        </a>
-      </nav>
+      <!-- PERSONAJES (API externa) -->
+      <section id="tab-characters">
+        <form class="toolbar" id="charForm">
+          <label>Buscar por
+            <select id="charMode">
+              <option value="name">Nombre</option>
+              <option value="status">Estado</option>
+              <option value="species">Especie</option>
+              <option value="id">ID</option>
+            </select>
+          </label>
+          <label class="grow" id="charTextWrap">Valor
+            <input id="charText" type="text" placeholder="Ej: Rick" />
+          </label>
+          <label id="charStatusWrap" hidden>Estado
+            <select id="charStatus">
+              <option value="alive">Vivo (alive)</option>
+              <option value="dead">Muerto (dead)</option>
+              <option value="unknown">Desconocido (unknown)</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Buscar</button>
+          <button class="btn ghost" type="button" id="charReset">Ver todos</button>
+        </form>
+        <p class="status-line" id="charInfo" aria-live="polite"></p>
+        <div id="charResults" class="grid"></div>
+        <div class="pager" id="charPager"></div>
+      </section>
+
+      <!-- LOCALIDADES -->
+      <section id="tab-locations" hidden>
+        <form class="toolbar" id="locForm">
+          <label>Buscar por
+            <select id="locMode">
+              <option value="name">Nombre</option>
+              <option value="dimension">Dimensión</option>
+              <option value="id">ID</option>
+            </select>
+          </label>
+          <label class="grow">Valor
+            <input id="locText" type="text" placeholder="Ej: Earth, Dimension C-137" />
+          </label>
+          <button class="btn" type="submit">Buscar</button>
+          <button class="btn ghost" type="button" id="locReset">Ver todas</button>
+        </form>
+        <p class="status-line" id="locInfo" aria-live="polite"></p>
+        <div id="locResults" class="grid"></div>
+        <div class="pager" id="locPager"></div>
+      </section>
+
+      <!-- MIS PERSONAJES (CRUD local en memoria) -->
+      <section id="tab-local" hidden>
+        <form class="toolbar" id="localForm">
+          <input type="hidden" id="localId" />
+          <div class="form-grid">
+            <label>Nombre *
+              <input id="lName" required placeholder="Ej: Morty Pirata" />
+            </label>
+            <label>Estado
+              <select id="lStatus">
+                <option value="">—</option>
+                <option value="Alive">Alive</option>
+                <option value="Dead">Dead</option>
+                <option value="unknown">unknown</option>
+              </select>
+            </label>
+            <label>Especie
+              <input id="lSpecies" placeholder="Human, Alien…" />
+            </label>
+            <label>Género
+              <select id="lGender">
+                <option value="">—</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Genderless</option>
+                <option>unknown</option>
+              </select>
+            </label>
+            <label>URL de imagen
+              <input id="lImage" type="url" placeholder="https://…" />
+            </label>
+          </div>
+          <button class="btn" type="submit" id="localSubmit">Crear personaje</button>
+          <button class="btn ghost" type="button" id="localCancel" hidden>Cancelar edición</button>
+        </form>
+        <p class="note">
+          Estos personajes viven en la memoria del servidor: se pierden al reiniciarlo.
+        </p>
+        <div id="localResults" class="grid"></div>
+      </section>
     </main>
+
+    <!-- Ventana con el detalle de un personaje -->
+    <dialog id="detail">
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-foot"><button class="btn" id="detailClose">Cerrar</button></div>
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+    <script src="/js/app.js"></script>
   </body>
 </html>

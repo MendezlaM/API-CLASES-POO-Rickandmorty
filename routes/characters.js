@@ -19,9 +19,10 @@ function createCharacterRouter({
   const router = express.Router();
 
   // GET /characters consulta personajes en la API externa.
-  router.get("/", async (_req, res) => {
+  // req.query permite enviar filtros y paginación, por ejemplo /characters?page=2.
+  router.get("/", async (req, res) => {
     try {
-      sendClientResult(res, await client.getCharacters());
+      sendClientResult(res, await client.getCharacters(req.query));
     } catch (error) {
       handleError(res, error);
     }
@@ -53,7 +54,7 @@ function createCharacterRouter({
     try {
       sendClientResult(
         res,
-        await client.getCharactersByStatus(req.params.status),
+        await client.getCharactersByStatus(req.params.status, req.query),
       );
     } catch (error) {
       handleError(res, error);
@@ -64,7 +65,7 @@ function createCharacterRouter({
     try {
       sendClientResult(
         res,
-        await client.getCharactersByLocation(req.params.location),
+        await client.getCharactersByLocation(req.params.location, req.query),
       );
     } catch (error) {
       handleError(res, error);
@@ -73,7 +74,10 @@ function createCharacterRouter({
 
   router.get("/name/:name", async (req, res) => {
     try {
-      sendClientResult(res, await client.getCharactersByName(req.params.name));
+      sendClientResult(
+        res,
+        await client.getCharactersByName(req.params.name, req.query),
+      );
     } catch (error) {
       handleError(res, error);
     }
